@@ -12,7 +12,8 @@ class StartSystem(IStartSystem):
         
         with model.terminal_lock:
             print("System has started")
-        
+            print("To continue enter any of the other commands mentioned above")
+            
 
     
 class EndSystem(IEndSystem):
@@ -103,7 +104,7 @@ class Commands(ICommands):
        
     def execute(self, ui) -> bool:
         action = self.commands.get(ui)
-        if ui == "es":
+        if ui == "es" or ui  == "et":
             EndSystem.terminate(self.model.video, self.model.pre_process_camera)
         if action:
             action(self.model)

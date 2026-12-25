@@ -21,6 +21,16 @@ class UserInputThreading:
         if self.owner.system_status == False:
             with self.owner.terminal_lock: 
                 print("System is off. Enter 'ss' to start the system.")
+                
+                print("""To Continue:
+                                            ss: StartSystem.start_system
+                                            es: EndSystem.end_system
+                                            st: StartTest.start_test
+                                            et: EndTest.end_test
+                                            v:  VideoShower.show_video
+                                            l:  TerminalOutputManager.lock_terminal
+                                            r:  TerminalOutputManager.release_terminal
+                                        """)
             
                 
         while self.owner.running:
@@ -72,6 +82,7 @@ class SimController(ISimController):
         self.command_handler: ICommands = Commands(self)
         self.pre_process_camera: ICameraPreper = CameraPreper()
         self.video: cv2.VideoCapture = self.pre_process_camera.open_camera()
+    
     
     def _prep_model(self) -> None:
         """ These are the hyper parameters for the CNN model itself """
